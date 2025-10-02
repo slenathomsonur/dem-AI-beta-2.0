@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dem AI - Advanced AI Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+            --gray-color: #e9ecef;
+            --text-color: #333;
+            --text-light: #f8f9fa;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            color: var(--text-light);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .main-content {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            margin: 20px 0;
+        }
+
+        .sidebar {
+            width: 320px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-container {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: var(--gray-color);
+            color: var(--text-color);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: var(--text-color);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-info {
+            background-color: var(--info-color);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 15px;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+            background-color: var(--gray-color);
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .message-action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .message-action-btn:hover {
+            opacity: 1;
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid var(--gray-color);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input textarea {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid var(--gray-color);
+            border-radius: 20px;
+            resize: none;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .input-action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .input-action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .send-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .conversation-item {
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .conversation-item:hover {
+            background-color: var(--gray-color);
+        }
+
+        .conversation-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .conversation-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .conversation-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .conversation-actions button:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+            margin-top: auto;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+            outline: none;
+        }
+
+        .conversation-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-color);
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .quick-prompts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quick-prompt {
+            background-color: var(--gray-color);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 15px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .quick-prompt:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--gray-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(106, 17, 203, 0.05);
+        }
+
+        .file-upload-area i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .uploaded-files {
+            margin-top: 15px;
+        }
+
+        .uploaded-file {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: var(--gray-color);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .theme-option {
+            height: 60px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .theme-option.active {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .theme-1 { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+        .theme-2 { background: linear-gradient(135deg, #ff6b6b, #ffa726); }
+        .theme-3 { background: linear-gradient(135deg, #00b894, #00cec9); }
+        .theme-4 { background: linear-gradient(135deg, #a29bfe, #fd79a8); }
+        .theme-5 { background: linear-gradient(135deg, #2d3436, #636e72); }
+
+        .voice-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background-color: var(--danger-color);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        .message-with-image {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message-image {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .search-box {
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--gray-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .export-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .export-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background-color: var(--gray-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .export-option:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <span id="ai-name-display">Dem AI</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#" id="settings-btn">Settings</a></li>
+                    <li><a href="#" id="export-btn">Export</a></li>
+                    <li><a href="#" id="help-btn">Help</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3>Conversations</h3>
+                    <button class="btn btn-success" id="new-conversation-btn">
+                        <span>+ New</span>
+                    </button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="conversation-search" placeholder="Search conversations...">
+                </div>
+                
+                <div class="conversation-list" id="conversation-list">
+                    <!-- Conversations will be dynamically added here -->
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="features">AI Features</div>
+                    <div class="tab" data-tab="tools">Tools</div>
+                </div>
+                
+                <div class="tab-content active" id="features-tab">
+                    <div class="features">
+                        <div class="feature-card" id="feature-write">
+                            <div class="feature-icon"><i class="fas fa-pen-fancy"></i></div>
+                            <div>Creative Writing</div>
+                        </div>
+                        <div class="feature-card" id="feature-code">
+                            <div class="feature-icon"><i class="fas fa-code"></i></div>
+                            <div>Code Assistant</div>
+                        </div>
+                        <div class="feature-card" id="feature-research">
+                            <div class="feature-icon"><i class="fas fa-search"></i></div>
+                            <div>Research</div>
+                        </div>
+                        <div class="feature-card" id="feature-brainstorm">
+                            <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div>Brainstorming</div>
+                        </div>
+                        <div class="feature-card" id="feature-translate">
+                            <div class="feature-icon"><i class="fas fa-language"></i></div>
+                            <div>Translation</div>
+                        </div>
+                        <div class="feature-card" id="feature-summarize">
+                            <div class="feature-icon"><i class="fas fa-file-contract"></i></div>
+                            <div>Summarization</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="tools-tab">
+                    <div class="features">
+                        <div class="feature-card" id="tool-voice">
+                            <div class="feature-icon"><i class="fas fa-microphone"></i></div>
+                            <div>Voice Input</div>
+                        </div>
+                        <div class="feature-card" id="tool-image">
+                            <div class="feature-icon"><i class="fas fa-image"></i></div>
+                            <div>Image Analysis</div>
+                        </div>
+                        <div class="feature-card" id="tool-file">
+                            <div class="feature-icon"><i class="fas fa-file-upload"></i></div>
+                            <div>File Upload</div>
+                        </div>
+                        <div class="feature-card" id="tool-web">
+                            <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                            <div>Web Search</div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 20px;">Quick Prompts</h4>
+                    <div class="quick-prompts">
+                        <button class="quick-prompt" data-prompt="Explain this in simple terms">Simplify</button>
+                        <button class="quick-prompt" data-prompt="Write a professional email about">Email</button>
+                        <button class="quick-prompt" data-prompt="Create a step-by-step plan for">Plan</button>
+                        <button class="quick-prompt" data-prompt="Compare and contrast">Compare</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-title" id="current-conversation-title">Select a conversation</div>
+                    <div class="chat-actions">
+                        <button class="btn btn-secondary" id="clear-chat">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                        <button class="btn btn-info" id="share-chat">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                        <button class="btn btn-primary" id="new-chat">
+                            <i class="fas fa-plus"></i> New Chat
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        <div>Welcome to Dem AI! Please select a conversation from the sidebar or create a new one to get started.</div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <div style="flex: 1;">
+                        <textarea id="message-input" placeholder="Type your message here..." rows="1" disabled></textarea>
+                        <div class="input-actions">
+                            <button class="input-action-btn" id="attach-file-btn" title="Attach file">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="input-action-btn" id="voice-input-btn" title="Voice input">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="input-action-btn" id="emoji-btn" title="Add emoji">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                            <button class="input-action-btn" id="formatting-btn" title="Text formatting">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="send-btn" id="send-btn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Dem AI. All rights reserved. Your privacy is important to us.</p>
+        </footer>
+    </div>
+
+    <!-- New Conversation Modal -->
+    <div class="modal" id="new-conversation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Conversation</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="conversation-name">Conversation Name</label>
+                <input type="text" id="conversation-name" class="form-control" placeholder="Enter conversation name">
+            </div>
+            <div class="form-group">
+                <label for="conversation-topic">Topic (Optional)</label>
+                <input type="text" id="conversation-topic" class="form-control" placeholder="Enter topic">
+            </div>
+            <button class="btn btn-primary" id="create-conversation-btn" style="width: 100%;">Create Conversation</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">AI Settings</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="tabs">
+                <div class="tab active" data-tab="general">General</div>
+                <div class="tab" data-tab="appearance">Appearance</div>
+                <div class="tab" data-tab="advanced">Advanced</div>
+            </div>
+            
+            <div class="tab-content active" id="general-tab">
+                <div class="form-group">
+                    <label for="ai-name">AI Name</label>
+                    <input type="text" id="ai-name" class="form-control" placeholder="Enter AI name" value="Dem AI">
+                </div>
+                <div class="form-group">
+                    <label for="ai-personality">AI Personality</label>
+                    <select id="ai-personality" class="form-control">
+                        <option value="friendly">Friendly</option>
+                        <option value="professional">Professional</option>
+                        <option value="humorous">Humorous</option>
+                        <option value="formal">Formal</option>
+                        <option value="sarcastic">Sarcastic</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="response-length">Response Length</label>
+                    <select id="response-length" class="form-control">
+                        <option value="short">Short</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="long">Long</option>
+                        <option value="detailed">Very Detailed</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="appearance-tab">
+                <div class="form-group">
+                    <label>Theme</label>
+                    <div class="theme-options">
+                        <div class="theme-option theme-1 active" data-theme="default"></div>
+                        <div class="theme-option theme-2" data-theme="warm"></div>
+                        <div class="theme-option theme-3" data-theme="green"></div>
+                        <div class="theme-option theme-4" data-theme="purple-pink"></div>
+                        <div class="theme-option theme-5" data-theme="dark"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="font-size">Font Size</label>
+                    <select id="font-size" class="form-control">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="advanced-tab">
+                <div class="form-group">
+                    <label for="api-key">API Key (Optional)</label>
+                    <input type="password" id="api-key" class="form-control" placeholder="Enter your API key">
+                </div>
+                <div class="form-group">
+                    <label for="temperature">Creativity (Temperature)</label>
+                    <input type="range" id="temperature" class="form-control" min="0" max="1" step="0.1" value="0.7">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Precise</span>
+                        <span>Creative</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="auto-save"> Auto-save conversations
+                    </label>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" id="save-settings-btn" style="width: 100%; margin-top: 20px;">Save Settings</button>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="export-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Export Conversation</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Select Format</label>
+                <div class="export-options">
+                    <div class="export-option" data-format="txt">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Text File (.txt)</span>
+                    </div>
+                    <div class="export-option" data-format="pdf">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PDF Document</span>
+                    </div>
+                    <div class="export-option" data-format="json">
+                        <i class="fas fa-file-code"></i>
+                        <span>JSON Data</span>
+                    </div>
+                    <div class="export-option" data-format="html">
+                        <i class="fas fa-file-code"></i>
+                        <span>HTML Page</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="export-conversation-btn" style="width: 100%;" disabled>Export</button>
+        </div>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div class="modal" id="file-upload-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Upload Files</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="file-upload-area" id="file-drop-area">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & drop files here or click to browse</p>
+                <input type="file" id="file-input" multiple style="display: none;">
+            </div>
+            <div class="uploaded-files" id="uploaded-files">
+                <!-- Uploaded files will appear here -->
+            </div>
+            <button class="btn btn-primary" id="process-files-btn" style="width: 100%; margin-top: 15px;">Process Files</button>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="help-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Help & Tips</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <h4>Getting Started</h4>
+                <p>Create a new conversation to start chatting with Dem AI. You can customize the AI's name and personality in settings.</p>
+                
+                <h4>Features</h4>
+                <ul style="padding-left: 20px; margin-bottom: 15px;">
+                    <li>Use quick prompts for common tasks</li>
+                    <li>Upload files for analysis</li>
+                    <li>Use voice input for hands-free operation</li>
+                    <li>Export conversations in multiple formats</li>
+                </ul>
+                
+                <h4>Tips</h4>
+                <ul style="padding-left: 20px;">
+                    <li>Be specific in your questions for better answers</li>
+                    <li>Use the personality settings to customize responses</li>
+                    <li>Try different AI features for specialized tasks</li>
+                </ul>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;">Got it!</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const chatMessages = document.getElementById('chat-messages');
+            const messageInput = document.getElementById('message-input');
+            const sendBtn = document.getElementById('send-btn');
+            const clearChatBtn = document.getElementById('clear-chat');
+            const newChatBtn = document.getElementById('new-chat');
+            const shareChatBtn = document.getElementById('share-chat');
+            const newConversationBtn = document.getElementById('new-conversation-btn');
+            const createConversationBtn = document.getElementById('create-conversation-btn');
+            const saveSettingsBtn = document.getElementById('save-settings-btn');
+            const settingsBtn = document.getElementById('settings-btn');
+            const exportBtn = document.getElementById('export-btn');
+            const helpBtn = document.getElementById('help-btn');
+            const conversationList = document.getElementById('conversation-list');
+            const currentConversationTitle = document.getElementById('current-conversation-title');
+            const aiNameDisplay = document.getElementById('ai-name-display');
+            const conversationSearch = document.getElementById('conversation-search');
+            const attachFileBtn = document.getElementById('attach-file-btn');
+            const voiceInputBtn = document.getElementById('voice-input-btn');
+            const emojiBtn = document.getElementById('emoji-btn');
+            const formattingBtn = document.getElementById('formatting-btn');
+            const fileDropArea = document.getElementById('file-drop-area');
+            const fileInput = document.getElementById('file-input');
+            const processFilesBtn = document.getElementById('process-files-btn');
+            const exportConversationBtn = document.getElementById('export-conversation-btn');
+            
+            // Modal Elements
+            const newConversationModal = document.getElementById('new-conversation-modal');
+            const settingsModal = document.getElementById('settings-modal');
+            const exportModal = document.getElementById('export-modal');
+            const fileUploadModal = document.getElementById('file-upload-modal');
+            const helpModal = document.getElementById('help-modal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            
+            // Tab Elements
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // State
+            let conversations = [];
+            let currentConversationId = null;
+            let aiName = "Dem AI";
+            let aiPersonality = "friendly";
+            let responseLength = "medium";
+            let temperature = 0.7;
+            let isListening = false;
+            let recognition = null;
+            let selectedExportFormat = null;
+            let uploadedFiles = [];
+            
+            // Initialize with a default conversation
+            initializeDefaultConversation();
+            
+            // Auto-resize textarea
+            messageInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+            
+            // Send message function
+            function sendMessage() {
+                const message = messageInput.value.trim();
+                if (message === '') return;
+                
+                // Add user message
+                addMessage(message, 'user');
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+                
+                // Update conversation in storage
+                updateConversation(currentConversationId, message, 'user');
+                
+                // Show typing indicator
+                showTypingIndicator();
+                
+                // Simulate AI response after a delay
+                setTimeout(() => {
+                    removeTypingIndicator();
+                    const response = generateAIResponse(message);
+                    addMessage(response, 'ai');
+                    
+                    // Update conversation in storage
+                    updateConversation(currentConversationId, response, 'ai');
+                }, 1500);
+            }
+            
+            // Add message to chat
+            function addMessage(text, sender, imageUrl = null) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                if (imageUrl) {
+                    const messageWithImage = document.createElement('div');
+                    messageWithImage.className = 'message-with-image';
+                    
+                    const messageImage = document.createElement('img');
+                    messageImage.src = imageUrl;
+                    messageImage.className = 'message-image';
+                    messageWithImage.appendChild(messageImage);
+                    
+                    const messageText = document.createElement('div');
+                    messageText.textContent = text;
+                    messageWithImage.appendChild(messageText);
+                    
+                    messageDiv.appendChild(messageWithImage);
+                } else {
+                    const messageText = document.createElement('div');
+                    messageText.textContent = text;
+                    messageDiv.appendChild(messageText);
+                }
+                
+                const messageTime = document.createElement('div');
+                messageTime.className = 'message-time';
+                messageTime.textContent = getCurrentTime();
+                messageDiv.appendChild(messageTime);
+                
+                // Add message actions (copy, etc.)
+                if (sender === 'ai') {
+                    const messageActions = document.createElement('div');
+                    messageActions.className = 'message-actions';
+                    messageActions.innerHTML = `
+                        <button class="message-action-btn" title="Copy message"><i class="fas fa-copy"></i></button>
+                        <button class="message-action-btn" title="Like response"><i class="fas fa-thumbs-up"></i></button>
+                        <button class="message-action-btn" title="Dislike response"><i class="fas fa-thumbs-down"></i></button>
+                    `;
+                    messageDiv.appendChild(messageActions);
+                    
+                    // Add event listeners to action buttons
+                    const copyBtn = messageActions.querySelector('button:nth-child(1)');
+                    copyBtn.addEventListener('click', () => {
+                        navigator.clipboard.writeText(text);
+                        // Show temporary feedback
+                        const originalHTML = copyBtn.innerHTML;
+                        copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                        setTimeout(() => {
+                            copyBtn.innerHTML = originalHTML;
+                        }, 1000);
+                    });
+                }
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Show typing indicator
+            function showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'typing-indicator';
+                typingDiv.id = 'typing-indicator';
+                
+                typingDiv.innerHTML = `
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <span>${aiName} is typing...</span>
+                `;
+                
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Remove typing indicator
+            function removeTypingIndicator() {
+                const typingIndicator = document.getElementById('typing-indicator');
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+            
+            // Generate AI response based on user input
+            function generateAIResponse(userMessage) {
+                const lowerMessage = userMessage.toLowerCase();
+                
+                // Personality-based responses
+                let greeting = "Hello!";
+                let questionResponse = "That's an interesting question.";
+                let thanksResponse = "You're welcome!";
+                
+                if (aiPersonality === "professional") {
+                    greeting = "Greetings.";
+                    questionResponse = "I appreciate your inquiry.";
+                    thanksResponse = "You're most welcome.";
+                } else if (aiPersonality === "humorous") {
+                    greeting = "Hey there!";
+                    questionResponse = "That's a fascinating question!";
+                    thanksResponse = "No problemo!";
+                } else if (aiPersonality === "formal") {
+                    greeting = "Good day.";
+                    questionResponse = "I find your question quite compelling.";
+                    thanksResponse = "It is my pleasure to assist you.";
+                } else if (aiPersonality === "sarcastic") {
+                    greeting = "Oh, hello there.";
+                    questionResponse = "What an absolutely original question.";
+                    thanksResponse = "Yeah, you're welcome, I guess.";
+                }
+                
+                // Response length adjustment
+                let responseDetail = "";
+                if (responseLength === "long" || responseLength === "detailed") {
+                    responseDetail = " I'd be happy to provide a comprehensive explanation. ";
+                }
+                
+                if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                    return `${greeting} I'm ${aiName}. How can I assist you today?${responseDetail}`;
+                } else if (lowerMessage.includes('how are you')) {
+                    return `I'm functioning optimally, thank you for asking. How can I help you today?`;
+                } else if (lowerMessage.includes('thank')) {
+                    return `${thanksResponse} Is there anything else I can help with?`;
+                } else if (lowerMessage.includes('weather')) {
+                    return "I don't have access to real-time weather data, but I can help you find weather information if you tell me your location!";
+                } else if (lowerMessage.includes('joke')) {
+                    const jokes = [
+                        "Why don't scientists trust atoms? Because they make up everything!",
+                        "Why did the scarecrow win an award? Because he was outstanding in his field!",
+                        "Why don't skeletons fight each other? They don't have the guts!",
+                        "What do you call a fake noodle? An impasta!"
+                    ];
+                    return jokes[Math.floor(Math.random() * jokes.length)];
+                } else if (lowerMessage.includes('time')) {
+                    return `The current time is ${new Date().toLocaleTimeString()}.`;
+                } else if (lowerMessage.includes('name')) {
+                    return `I'm ${aiName}, your intelligent assistant!`;
+                } else if (lowerMessage.includes('help')) {
+                    return "I can help with various tasks like answering questions, creative writing, coding assistance, research, and brainstorming. Just let me know what you need!";
+                } else {
+                    return `${questionResponse}${responseDetail}I'm designed to assist with a wide range of topics. Could you provide more details so I can give you a better answer?`;
+                }
+            }
+            
+            // Get current time in HH:MM format
+            function getCurrentTime() {
+                const now = new Date();
+                return now.getHours().toString().padStart(2, '0') + ':' + 
+                       now.getMinutes().toString().padStart(2, '0');
+            }
+            
+            // Clear chat function
+            function clearChat() {
+                if (!currentConversationId) return;
+                
+                chatMessages.innerHTML = '';
+                addMessage(`Hello! I'm ${aiName}, your intelligent assistant. How can I help you today?`, 'ai');
+                
+                // Update conversation in storage
+                const conversation = conversations.find(c => c.id === currentConversationId);
+                if (conversation) {
+                    conversation.messages = [
+                        { text: `Hello! I'm ${aiName}, your intelligent assistant. How can I help you today?`, sender: 'ai', time: getCurrentTime() }
+                    ];
+                    saveConversations();
+                }
+            }
+            
+            // New chat function
+            function newChat() {
+                // Open new conversation modal
+                newConversationModal.style.display = 'flex';
+            }
+            
+            // Share chat function
+            function shareChat() {
+                if (!currentConversationId) return;
+                
+                const conversation = conversations.find(c => c.id === currentConversationId);
+                if (conversation) {
+                    // In a real app, this would generate a shareable link
+                    alert(`Share link for "${conversation.name}" has been copied to clipboard!`);
+                    // For demo purposes, we'll just show an alert
+                }
+            }
+            
+            // Create a new conversation
+            function createNewConversation() {
+                const nameInput = document.getElementById('conversation-name');
+                const topicInput = document.getElementById('conversation-topic');
+                
+                const name = nameInput.value.trim();
+                const topic = topicInput.value.trim();
+                
+                if (name === '') {
+                    alert('Please enter a conversation name');
+                    return;
+                }
+                
+                const newConversation = {
+                    id: Date.now().toString(),
+                    name: name,
+                    topic: topic,
+                    createdAt: new Date().toISOString(),
+                    messages: [
+                        { text: `Hello! I'm ${aiName}, your intelligent assistant. How can I help you today?`, sender: 'ai', time: getCurrentTime() }
+                    ]
+                };
+                
+                conversations.push(newConversation);
+                saveConversations();
+                renderConversations();
+                
+                // Switch to the new conversation
+                switchConversation(newConversation.id);
+                
+                // Close modal and reset form
+                newConversationModal.style.display = 'none';
+                nameInput.value = '';
+                topicInput.value = '';
+            }
+            
+            // Switch to a conversation
+            function switchConversation(conversationId) {
+                currentConversationId = conversationId;
+                const conversation = conversations.find(c => c.id === conversationId);
+                
+                if (conversation) {
+                    // Update UI
+                    currentConversationTitle.textContent = conversation.name;
+                    chatMessages.innerHTML = '';
+                    
+                    // Enable input
+                    messageInput.disabled = false;
+                    sendBtn.disabled = false;
+                    
+                    // Load messages
+                    conversation.messages.forEach(msg => {
+                        addMessage(msg.text, msg.sender);
+                    });
+                    
+                    // Update active state in conversation list
+                    document.querySelectorAll('.conversation-item').forEach(item => {
+                        item.classList.remove('active');
+                        if (item.dataset.id === conversationId) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            }
+            
+            // Delete a conversation
+            function deleteConversation(conversationId) {
+                if (conversations.length <= 1) {
+                    alert('You need to have at least one conversation');
+                    return;
+                }
+                
+                if (confirm('Are you sure you want to delete this conversation?')) {
+                    conversations = conversations.filter(c => c.id !== conversationId);
+                    saveConversations();
+                    renderConversations();
+                    
+                    // If we deleted the current conversation, switch to the first one
+                    if (currentConversationId === conversationId) {
+                        if (conversations.length > 0) {
+                            switchConversation(conversations[0].id);
+                        } else {
+                            // No conversations left, create a default one
+                            initializeDefaultConversation();
+                        }
+                    }
+                }
+            }
+            
+            // Update conversation with new message
+            function updateConversation(conversationId, message, sender) {
+                const conversation = conversations.find(c => c.id === conversationId);
+                if (conversation) {
+                    conversation.messages.push({
+                        text: message,
+                        sender: sender,
+                        time: getCurrentTime()
+                    });
+                    saveConversations();
+                }
+            }
+            
+            // Render conversations list
+            function renderConversations() {
+                conversationList.innerHTML = '';
+                
+                const searchTerm = conversationSearch.value.toLowerCase();
+                const filteredConversations = conversations.filter(conversation => 
+                    conversation.name.toLowerCase().includes(searchTerm) || 
+                    (conversation.topic && conversation.topic.toLowerCase().includes(searchTerm))
+                );
+                
+                filteredConversations.forEach(conversation => {
+                    const conversationItem = document.createElement('div');
+                    conversationItem.className = `conversation-item ${conversation.id === currentConversationId ? 'active' : ''}`;
+                    conversationItem.dataset.id = conversation.id;
+                    
+                    const conversationInfo = document.createElement('div');
+                    conversationInfo.innerHTML = `
+                        <div>${conversation.name}</div>
+                        <small>${formatDate(conversation.createdAt)} • ${conversation.messages.length} messages</small>
+                    `;
+                    
+                    const conversationActions = document.createElement('div');
+                    conversationActions.className = 'conversation-actions';
+                    conversationActions.innerHTML = `
+                        <button class="delete-conversation" title="Delete conversation"><i class="fas fa-trash"></i></button>
+                    `;
+                    
+                    conversationItem.appendChild(conversationInfo);
+                    conversationItem.appendChild(conversationActions);
+                    conversationList.appendChild(conversationItem);
+                    
+                    // Add event listeners
+                    conversationItem.addEventListener('click', (e) => {
+                        if (!e.target.classList.contains('delete-conversation') && 
+                            !e.target.closest('.delete-conversation')) {
+                            switchConversation(conversation.id);
+                        }
+                    });
+                    
+                    const deleteBtn = conversationItem.querySelector('.delete-conversation');
+                    deleteBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        deleteConversation(conversation.id);
+                    });
+                });
+            }
+            
+            // Format date for display
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                const now = new Date();
+                const diffTime = Math.abs(now - date);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 1) {
+                    return 'Today';
+                } else if (diffDays === 2) {
+                    return 'Yesterday';
+                } else if (diffDays <= 7) {
+                    return `${diffDays - 1} days ago`;
+                } else {
+                    return date.toLocaleDateString();
+                }
+            }
+            
+            // Save conversations to localStorage
+            function saveConversations() {
+                localStorage.setItem('dem-ai-conversations', JSON.stringify(conversations));
+            }
+            
+            // Load conversations from localStorage
+            function loadConversations() {
+                const saved = localStorage.getItem('dem-ai-conversations');
+                if (saved) {
+                    conversations = JSON.parse(saved);
+                }
+            }
+            
+            // Save settings to localStorage
+            function saveSettings() {
+                localStorage.setItem('dem-ai-settings', JSON.stringify({
+                    name: aiName,
+                    personality: aiPersonality,
+                    responseLength: responseLength,
+                    temperature: temperature
+                }));
+            }
+            
+            // Load settings from localStorage
+            function loadSettings() {
+                const saved = localStorage.getItem('dem-ai-settings');
+                if (saved) {
+                    const settings = JSON.parse(saved);
+                    aiName = settings.name || "Dem AI";
+                    aiPersonality = settings.personality || "friendly";
+                    responseLength = settings.responseLength || "medium";
+                    temperature = settings.temperature || 0.7;
+                    
+                    // Update UI
+                    aiNameDisplay.textContent = aiName;
+                    document.getElementById('ai-name').value = aiName;
+                    document.getElementById('ai-personality').value = aiPersonality;
+                    document.getElementById('response-length').value = responseLength;
+                    document.getElementById('temperature').value = temperature;
+                }
+            }
+            
+            // Initialize with a default conversation
+            function initializeDefaultConversation() {
+                loadConversations();
+                loadSettings();
+                
+                if (conversations.length === 0) {
+                    conversations = [{
+                        id: 'default',
+                        name: 'Welcome Chat',
+                        topic: 'General',
+                        createdAt: new Date().toISOString(),
+                        messages: [
+                            { text: `Hello! I'm ${aiName}, your intelligent assistant. How can I help you today?`, sender: 'ai', time: getCurrentTime() }
+                        ]
+                    }];
+                    saveConversations();
+                }
+                
+                renderConversations();
+                
+                // Set the first conversation as active
+                if (conversations.length > 0 && !currentConversationId) {
+                    switchConversation(conversations[0].id);
+                }
+            }
+            
+            // Initialize voice recognition
+            function initializeVoiceRecognition() {
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    recognition = new SpeechRecognition();
+                    recognition.continuous = false;
+                    recognition.interimResults = false;
+                    
+                    recognition.onstart = function() {
+                        isListening = true;
+                        voiceInputBtn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+                        voiceInputBtn.style.color = 'var(--danger-color)';
+                        
+                        // Add voice indicator to chat
+                        const voiceIndicator = document.createElement('div');
+                        voiceIndicator.className = 'voice-indicator';
+                        voiceIndicator.id = 'voice-indicator';
+                        voiceIndicator.innerHTML = '<i class="fas fa-microphone"></i> Listening... Speak now';
+                        chatMessages.appendChild(voiceIndicator);
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    };
+                    
+                    recognition.onresult = function(event) {
+                        const transcript = event.results[0][0].transcript;
+                        messageInput.value = transcript;
+                        
+                        // Auto-resize textarea
+                        messageInput.style.height = 'auto';
+                        messageInput.style.height = (messageInput.scrollHeight) + 'px';
+                    };
+                    
+                    recognition.onend = function() {
+                        isListening = false;
+                        voiceInputBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                        voiceInputBtn.style.color = '';
+                        
+                        // Remove voice indicator
+                        const voiceIndicator = document.getElementById('voice-indicator');
+                        if (voiceIndicator) {
+                            voiceIndicator.remove();
+                        }
+                    };
+                    
+                    recognition.onerror = function(event) {
+                        console.error('Speech recognition error', event.error);
+                        isListening = false;
+                        voiceInputBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                        voiceInputBtn.style.color = '';
+                        
+                        // Remove voice indicator
+                        const voiceIndicator = document.getElementById('voice-indicator');
+                        if (voiceIndicator) {
+                            voiceIndicator.remove();
+                        }
+                        
+                        alert('Speech recognition error: ' + event.error);
+                    };
+                } else {
+                    alert('Speech recognition is not supported in this browser.');
+                }
+            }
+            
+            // Toggle voice input
+            function toggleVoiceInput() {
+                if (!recognition) {
+                    initializeVoiceRecognition();
+                }
+                
+                if (isListening) {
+                    recognition.stop();
+                } else {
+                    recognition.start();
+                }
+            }
+            
+            // Handle file upload
+            function handleFileUpload(files) {
+                uploadedFiles = Array.from(files);
+                
+                const uploadedFilesContainer = document.getElementById('uploaded-files');
+                uploadedFilesContainer.innerHTML = '';
+                
+                uploadedFiles.forEach((file, index) => {
+                    const fileElement = document.createElement('div');
+                    fileElement.className = 'uploaded-file';
+                    fileElement.innerHTML = `
+                        <div>${file.name} (${(file.size / 1024).toFixed(2)} KB)</div>
+                        <button class="remove-file" data-index="${index}"><i class="fas fa-times"></i></button>
+                    `;
+                    uploadedFilesContainer.appendChild(fileElement);
+                });
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('.remove-file').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        uploadedFiles.splice(index, 1);
+                        handleFileUpload(uploadedFiles); // Re-render
+                    });
+                });
+            }
+            
+            // Process uploaded files
+            function processUploadedFiles() {
+                if (uploadedFiles.length === 0) {
+                    alert('Please upload at least one file');
+                    return;
+                }
+                
+                // Simulate file processing
+                addMessage(`I've received ${uploadedFiles.length} file(s). How would you like me to process them?`, 'ai');
+                
+                // Close modal
+                fileUploadModal.style.display = 'none';
+                
+                // Clear uploaded files
+                uploadedFiles = [];
+                document.getElementById('uploaded-files').innerHTML = '';
+            }
+            
+            // Export conversation
+            function exportConversation() {
+                if (!currentConversationId || !selectedExportFormat) return;
+                
+                const conversation = conversations.find(c => c.id === currentConversationId);
+                if (conversation) {
+                    let content = '';
+                    let mimeType = '';
+                    let fileExtension = '';
+                    
+                    switch (selectedExportFormat) {
+                        case 'txt':
+                            content = `Conversation: ${conversation.name}\n\n`;
+                            conversation.messages.forEach(msg => {
+                                content += `${msg.sender === 'user' ? 'You' : aiName}: ${msg.text}\n`;
+                                content += `Time: ${msg.time}\n\n`;
+                            });
+                            mimeType = 'text/plain';
+                            fileExtension = 'txt';
+                            break;
+                        case 'json':
+                            content = JSON.stringify(conversation, null, 2);
+                            mimeType = 'application/json';
+                            fileExtension = 'json';
+                            break;
+                        case 'html':
+                            content = `
+                                <!DOCTYPE html>
+                                <html>
+                                <head>
+                                    <title>${conversation.name} - Dem AI Export</title>
+                                    <style>
+                                        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+                                        .message { margin-bottom: 15px; padding: 10px; border-radius: 10px; }
+                                        .user { background: #6a11cb; color: white; text-align: right; }
+                                        .ai { background: #e9ecef; }
+                                        .time { font-size: 0.8em; opacity: 0.7; }
+                                    </style>
+                                </head>
+                                <body>
+                                    <h1>${conversation.name}</h1>
+                                    <p>Exported from Dem AI on ${new Date().toLocaleDateString()}</p>
+                                    <div id="messages">
+                                        ${conversation.messages.map(msg => `
+                                            <div class="message ${msg.sender === 'user' ? 'user' : 'ai'}">
+                                                <div>${msg.text}</div>
+                                                <div class="time">${msg.time}</div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </body>
+                                </html>
+                            `;
+                            mimeType = 'text/html';
+                            fileExtension = 'html';
+                            break;
+                        case 'pdf':
+                            // For PDF, we'd typically use a library like jsPDF
+                            // For this demo, we'll just create a text file
+                            alert('PDF export would require additional libraries. Exporting as text instead.');
+                            content = `Conversation: ${conversation.name}\n\n`;
+                            conversation.messages.forEach(msg => {
+                                content += `${msg.sender === 'user' ? 'You' : aiName}: ${msg.text}\n`;
+                                content += `Time: ${msg.time}\n\n`;
+                            });
+                            mimeType = 'text/plain';
+                            fileExtension = 'txt';
+                            break;
+                    }
+                    
+                    // Create download link
+                    const blob = new Blob([content], { type: mimeType });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${conversation.name.replace(/\s+/g, '_')}.${fileExtension}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    // Close modal
+                    exportModal.style.display = 'none';
+                    selectedExportFormat = null;
+                    exportConversationBtn.disabled = true;
+                }
+            }
+            
+            // Event listeners
+            sendBtn.addEventListener('click', sendMessage);
+            
+            messageInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            clearChatBtn.addEventListener('click', clearChat);
+            newChatBtn.addEventListener('click', newChat);
+            shareChatBtn.addEventListener('click', shareChat);
+            newConversationBtn.addEventListener('click', () => {
+                newConversationModal.style.display = 'flex';
+            });
+            
+            createConversationBtn.addEventListener('click', createNewConversation);
+            
+            settingsBtn.addEventListener('click', () => {
+                settingsModal.style.display = 'flex';
+            });
+            
+            exportBtn.addEventListener('click', () => {
+                if (!currentConversationId) {
+                    alert('Please select a conversation to export');
+                    return;
+                }
+                exportModal.style.display = 'flex';
+            });
+            
+            helpBtn.addEventListener('click', () => {
+                helpModal.style.display = 'flex';
+            });
+            
+            saveSettingsBtn.addEventListener('click', () => {
+                const newName = document.getElementById('ai-name').value.trim();
+                const newPersonality = document.getElementById('ai-personality').value;
+                const newResponseLength = document.getElementById('response-length').value;
+                const newTemperature = parseFloat(document.getElementById('temperature').value);
+                
+                if (newName === '') {
+                    alert('Please enter an AI name');
+                    return;
+                }
+                
+                aiName = newName;
+                aiPersonality = newPersonality;
+                responseLength = newResponseLength;
+                temperature = newTemperature;
+                
+                // Update UI
+                aiNameDisplay.textContent = aiName;
+                
+                // Save settings
+                saveSettings();
+                
+                // Close modal
+                settingsModal.style.display = 'none';
+                
+                // Update welcome message in current conversation if it exists
+                if (currentConversationId) {
+                    const conversation = conversations.find(c => c.id === currentConversationId);
+                    if (conversation && conversation.messages.length > 0 && 
+                        conversation.messages[0].sender === 'ai' && 
+                        conversation.messages[0].text.includes("I'm")) {
+                        
+                        conversation.messages[0].text = `Hello! I'm ${aiName}, your intelligent assistant. How can I help you today?`;
+                        saveConversations();
+                        
+                        // Reload the conversation to reflect the change
+                        switchConversation(currentConversationId);
+                    }
+                }
+            });
+            
+            // Tab functionality
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.dataset.tab;
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Update active tab content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${tabId}-tab`) {
+                            content.classList.add('active');
+                        }
+                    });
+                    
+                    // Handle settings modal tabs
+                    if (tab.closest('#settings-modal')) {
+                        const tabContents = document.querySelectorAll('#settings-modal .tab-content');
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        document.getElementById(`${tabId}-tab`).classList.add('active');
+                    }
+                });
+            });
+            
+            // Quick prompts
+            document.querySelectorAll('.quick-prompt').forEach(prompt => {
+                prompt.addEventListener('click', function() {
+                    if (!currentConversationId) return;
+                    
+                    const promptText = this.dataset.prompt;
+                    messageInput.value = promptText + ' ';
+                    messageInput.focus();
+                    
+                    // Auto-resize textarea
+                    messageInput.style.height = 'auto';
+                    messageInput.style.height = (messageInput.scrollHeight) + 'px';
+                });
+            });
+            
+            // Feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    if (!currentConversationId) return;
+                    
+                    const featureName = this.querySelector('div:last-child').textContent;
+                    
+                    // Add a message about the selected feature
+                    addMessage(`You've selected the ${featureName} feature. How can I assist you with this?`, 'ai');
+                    
+                    // Update conversation in storage
+                    updateConversation(currentConversationId, `You've selected the ${featureName} feature. How can I assist you with this?`, 'ai');
+                    
+                    // Scroll to the input
+                    messageInput.focus();
+                });
+            });
+            
+            // Voice input
+            voiceInputBtn.addEventListener('click', toggleVoiceInput);
+            
+            // File upload
+            attachFileBtn.addEventListener('click', () => {
+                fileUploadModal.style.display = 'flex';
+            });
+            
+            fileDropArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                handleFileUpload(e.target.files);
+            });
+            
+            // Drag and drop for files
+            fileDropArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileDropArea.style.borderColor = 'var(--primary-color)';
+                fileDropArea.style.backgroundColor = 'rgba(106, 17, 203, 0.1)';
+            });
+            
+            fileDropArea.addEventListener('dragleave', () => {
+                fileDropArea.style.borderColor = '';
+                fileDropArea.style.backgroundColor = '';
+            });
+            
+            fileDropArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileDropArea.style.borderColor = '';
+                fileDropArea.style.backgroundColor = '';
+                handleFileUpload(e.dataTransfer.files);
+            });
+            
+            processFilesBtn.addEventListener('click', processUploadedFiles);
+            
+            // Export options
+            document.querySelectorAll('.export-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Update active state
+                    document.querySelectorAll('.export-option').forEach(o => {
+                        o.style.backgroundColor = '';
+                        o.style.color = '';
+                    });
+                    this.style.backgroundColor = 'var(--primary-color)';
+                    this.style.color = 'white';
+                    
+                    selectedExportFormat = this.dataset.format;
+                    exportConversationBtn.disabled = false;
+                });
+            });
+            
+            exportConversationBtn.addEventListener('click', exportConversation);
+            
+            // Conversation search
+            conversationSearch.addEventListener('input', renderConversations);
+            
+            // Close modals when clicking the X button
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    newConversationModal.style.display = 'none';
+                    settingsModal.style.display = 'none';
+                    exportModal.style.display = 'none';
+                    fileUploadModal.style.display = 'none';
+                    helpModal.style.display = 'none';
+                });
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === newConversationModal) {
+                    newConversationModal.style.display = 'none';
+                }
+                if (e.target === settingsModal) {
+                    settingsModal.style.display = 'none';
+                }
+                if (e.target === exportModal) {
+                    exportModal.style.display = 'none';
+                }
+                if (e.target === fileUploadModal) {
+                    fileUploadModal.style.display = 'none';
+                }
+                if (e.target === helpModal) {
+                    helpModal.style.display = 'none';
+                }
+            });
+            
+            // Theme selection
+            document.querySelectorAll('.theme-option').forEach(theme => {
+                theme.addEventListener('click', function() {
+                    document.querySelectorAll('.theme-option').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // In a real app, this would change the CSS variables
+                    alert('Theme changed to ' + this.dataset.theme);
+                });
+            });
+            
+            // Initialize with a focus on the input
+            messageInput.focus();
+        });
+    </script>
+</body>
+</html>
